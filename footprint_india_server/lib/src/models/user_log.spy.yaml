@@ -1,0 +1,18 @@
+class: UserLog
+table: user_log
+fields:
+  ownerId: String
+  placeReportId: int, relation(parent=place_report)
+  placeName: String
+  stateOrRegion: String
+  language: String
+  coverPhotoUrl: String?
+  isBookmarked: bool, default=false
+  personalNote: String?
+  viewedAt: DateTime, default=now
+indexes:
+  owner_viewed:
+    fields: ownerId, viewedAt
+  owner_report_unique:
+    fields: ownerId, placeReportId
+    unique: true

@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: footprint_india
+      POSTGRES_PASSWORD: "6dq7OWN-_WuqyBsuXWYZb8zCWhEIjx9A"
+    volumes:
+      - footprint_india_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "ujx7ANizfISEkMr7CxoD0qKhZJlE85yD"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: footprint_india_test
+      POSTGRES_PASSWORD: "mMM3RWvzmwXIp11hu7nvjK83Af-DQtTU"
+    volumes:
+      - footprint_india_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "-pd7clp2Oz96usyPV0eaHUDU3UTdXEk2"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  footprint_india_data:
+  footprint_india_test_data:

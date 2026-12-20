@@ -1,0 +1,6 @@
+class: HistorianReply
+fields:
+  answer: String
+  suggestedFollowUps: List<String>
+  audioBase64: String?
+  audioMimeType: String?

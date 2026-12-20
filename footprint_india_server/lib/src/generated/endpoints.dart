@@ -1,0 +1,730 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod/serverpod.dart' as _is;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _iacs;
+import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+    as _iais;
+import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
+import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../endpoints/place_endpoint.dart' as _ilyqdzjc;
+import '../greetings/greeting_endpoint.dart' as _il624ik7;
+
+class Endpoints extends _is.EndpointDispatch {
+  @override
+  void initializeEndpoints(_is.Server server) {
+    initializeOwnEndpoints(server);
+    modules['serverpod_auth_idp'] = _iais.Endpoints()
+      ..initializeOwnEndpoints(server);
+    modules['serverpod_auth_core'] = _iacs.Endpoints()
+      ..initializeOwnEndpoints(server);
+  }
+
+  @override
+  void initializeOwnEndpoints(_is.Server server) {
+    var endpoints = <String, _is.Endpoint>{
+      'emailIdp': _iuc1hd5t.EmailIdpEndpoint()
+        ..initialize(
+          server,
+          'emailIdp',
+          null,
+        ),
+      'jwtRefresh': _inwq3ztq.JwtRefreshEndpoint()
+        ..initialize(
+          server,
+          'jwtRefresh',
+          null,
+        ),
+      'place': _ilyqdzjc.PlaceEndpoint()
+        ..initialize(
+          server,
+          'place',
+          null,
+        ),
+      'greeting': _il624ik7.GreetingEndpoint()
+        ..initialize(
+          server,
+          'greeting',
+          null,
+        ),
+    };
+    connectors['emailIdp'] = _is.EndpointConnector(
+      name: 'emailIdp',
+      endpoint: endpoints['emailIdp']!,
+      methodConnectors: {
+        'startOtpLogin': _is.MethodConnector(
+          name: 'startOtpLogin',
+          params: {
+            'email': _is.ParameterDescription(
+              name: 'email',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .startOtpLogin(
+                    session,
+                    email: params['email'],
+                  ),
+        ),
+        'verifyOtpLoginCode': _is.MethodConnector(
+          name: 'verifyOtpLoginCode',
+          params: {
+            'otpLoginRequestId': _is.ParameterDescription(
+              name: 'otpLoginRequestId',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'verificationCode': _is.ParameterDescription(
+              name: 'verificationCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .verifyOtpLoginCode(
+                    session,
+                    otpLoginRequestId: params['otpLoginRequestId'],
+                    verificationCode: params['verificationCode'],
+                  ),
+        ),
+        'finishOtpLogin': _is.MethodConnector(
+          name: 'finishOtpLogin',
+          params: {
+            'otpLoginToken': _is.ParameterDescription(
+              name: 'otpLoginToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .finishOtpLogin(
+                    session,
+                    otpLoginToken: params['otpLoginToken'],
+                  ),
+        ),
+        'finishOtpRegistration': _is.MethodConnector(
+          name: 'finishOtpRegistration',
+          params: {
+            'otpLoginToken': _is.ParameterDescription(
+              name: 'otpLoginToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'password': _is.ParameterDescription(
+              name: 'password',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .finishOtpRegistration(
+                    session,
+                    otpLoginToken: params['otpLoginToken'],
+                    password: params['password'],
+                  ),
+        ),
+        'login': _is.MethodConnector(
+          name: 'login',
+          params: {
+            'email': _is.ParameterDescription(
+              name: 'email',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'password': _is.ParameterDescription(
+              name: 'password',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint).login(
+                    session,
+                    email: params['email'],
+                    password: params['password'],
+                  ),
+        ),
+        'startRegistration': _is.MethodConnector(
+          name: 'startRegistration',
+          params: {
+            'email': _is.ParameterDescription(
+              name: 'email',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .startRegistration(
+                    session,
+                    email: params['email'],
+                  ),
+        ),
+        'verifyRegistrationCode': _is.MethodConnector(
+          name: 'verifyRegistrationCode',
+          params: {
+            'accountRequestId': _is.ParameterDescription(
+              name: 'accountRequestId',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'verificationCode': _is.ParameterDescription(
+              name: 'verificationCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .verifyRegistrationCode(
+                    session,
+                    accountRequestId: params['accountRequestId'],
+                    verificationCode: params['verificationCode'],
+                  ),
+        ),
+        'finishRegistration': _is.MethodConnector(
+          name: 'finishRegistration',
+          params: {
+            'registrationToken': _is.ParameterDescription(
+              name: 'registrationToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'password': _is.ParameterDescription(
+              name: 'password',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .finishRegistration(
+                    session,
+                    registrationToken: params['registrationToken'],
+                    password: params['password'],
+                  ),
+        ),
+        'startPasswordReset': _is.MethodConnector(
+          name: 'startPasswordReset',
+          params: {
+            'email': _is.ParameterDescription(
+              name: 'email',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .startPasswordReset(
+                    session,
+                    email: params['email'],
+                  ),
+        ),
+        'verifyPasswordResetCode': _is.MethodConnector(
+          name: 'verifyPasswordResetCode',
+          params: {
+            'passwordResetRequestId': _is.ParameterDescription(
+              name: 'passwordResetRequestId',
+              type: _is.getType<_is.UuidValue>(),
+              nullable: false,
+            ),
+            'verificationCode': _is.ParameterDescription(
+              name: 'verificationCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .verifyPasswordResetCode(
+                    session,
+                    passwordResetRequestId: params['passwordResetRequestId'],
+                    verificationCode: params['verificationCode'],
+                  ),
+        ),
+        'finishPasswordReset': _is.MethodConnector(
+          name: 'finishPasswordReset',
+          params: {
+            'finishPasswordResetToken': _is.ParameterDescription(
+              name: 'finishPasswordResetToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'newPassword': _is.ParameterDescription(
+              name: 'newPassword',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .finishPasswordReset(
+                    session,
+                    finishPasswordResetToken:
+                        params['finishPasswordResetToken'],
+                    newPassword: params['newPassword'],
+                  ),
+        ),
+        'hasAccount': _is.MethodConnector(
+          name: 'hasAccount',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['emailIdp'] as _iuc1hd5t.EmailIdpEndpoint)
+                  .hasAccount(session),
+        ),
+      },
+    );
+    connectors['jwtRefresh'] = _is.EndpointConnector(
+      name: 'jwtRefresh',
+      endpoint: endpoints['jwtRefresh']!,
+      methodConnectors: {
+        'refreshAccessToken': _is.MethodConnector(
+          name: 'refreshAccessToken',
+          params: {
+            'refreshToken': _is.ParameterDescription(
+              name: 'refreshToken',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['jwtRefresh'] as _inwq3ztq.JwtRefreshEndpoint)
+                      .refreshAccessToken(
+                        session,
+                        refreshToken: params['refreshToken'],
+                      ),
+        ),
+      },
+    );
+    connectors['place'] = _is.EndpointConnector(
+      name: 'place',
+      endpoint: endpoints['place']!,
+      methodConnectors: {
+        'searchPlaces': _is.MethodConnector(
+          name: 'searchPlaces',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['place'] as _ilyqdzjc.PlaceEndpoint).searchPlaces(
+                    session,
+                    params['query'],
+                  ),
+        ),
+        'exploreLocation': _is.MethodConnector(
+          name: 'exploreLocation',
+          params: {
+            'placeName': _is.ParameterDescription(
+              name: 'placeName',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'language': _is.ParameterDescription(
+              name: 'language',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .exploreLocation(
+                    session,
+                    params['placeName'],
+                    params['language'],
+                    params['ownerId'],
+                  ),
+        ),
+        'exploreCoordinates': _is.MethodConnector(
+          name: 'exploreCoordinates',
+          params: {
+            'latitude': _is.ParameterDescription(
+              name: 'latitude',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _is.ParameterDescription(
+              name: 'longitude',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'language': _is.ParameterDescription(
+              name: 'language',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .exploreCoordinates(
+                    session,
+                    params['latitude'],
+                    params['longitude'],
+                    params['language'],
+                    params['ownerId'],
+                  ),
+        ),
+        'getUserLogs': _is.MethodConnector(
+          name: 'getUserLogs',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'bookmarkedOnly': _is.ParameterDescription(
+              name: 'bookmarkedOnly',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['place'] as _ilyqdzjc.PlaceEndpoint).getUserLogs(
+                    session,
+                    params['ownerId'],
+                    params['bookmarkedOnly'],
+                  ),
+        ),
+        'getReportById': _is.MethodConnector(
+          name: 'getReportById',
+          params: {
+            'reportId': _is.ParameterDescription(
+              name: 'reportId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['place'] as _ilyqdzjc.PlaceEndpoint).getReportById(
+                    session,
+                    params['reportId'],
+                  ),
+        ),
+        'toggleBookmark': _is.MethodConnector(
+          name: 'toggleBookmark',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'placeReportId': _is.ParameterDescription(
+              name: 'placeReportId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .toggleBookmark(
+                    session,
+                    params['ownerId'],
+                    params['placeReportId'],
+                  ),
+        ),
+        'updateTravelNote': _is.MethodConnector(
+          name: 'updateTravelNote',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'placeReportId': _is.ParameterDescription(
+              name: 'placeReportId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'note': _is.ParameterDescription(
+              name: 'note',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .updateTravelNote(
+                    session,
+                    params['ownerId'],
+                    params['placeReportId'],
+                    params['note'],
+                  ),
+        ),
+        'deleteUserLog': _is.MethodConnector(
+          name: 'deleteUserLog',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'logId': _is.ParameterDescription(
+              name: 'logId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['place'] as _ilyqdzjc.PlaceEndpoint).deleteUserLog(
+                    session,
+                    params['ownerId'],
+                    params['logId'],
+                  ),
+        ),
+        'clearUserLogs': _is.MethodConnector(
+          name: 'clearUserLogs',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['place'] as _ilyqdzjc.PlaceEndpoint).clearUserLogs(
+                    session,
+                    params['ownerId'],
+                  ),
+        ),
+        'getExploredStates': _is.MethodConnector(
+          name: 'getExploredStates',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .getExploredStates(
+                    session,
+                    params['ownerId'],
+                  ),
+        ),
+        'askHistorian': _is.MethodConnector(
+          name: 'askHistorian',
+          params: {
+            'reportId': _is.ParameterDescription(
+              name: 'reportId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'question': _is.ParameterDescription(
+              name: 'question',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'language': _is.ParameterDescription(
+              name: 'language',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'includeAudio': _is.ParameterDescription(
+              name: 'includeAudio',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['place'] as _ilyqdzjc.PlaceEndpoint).askHistorian(
+                    session,
+                    params['reportId'],
+                    params['question'],
+                    params['language'],
+                    params['includeAudio'],
+                  ),
+        ),
+        'generateOrGetAudio': _is.MethodConnector(
+          name: 'generateOrGetAudio',
+          params: {
+            'reportId': _is.ParameterDescription(
+              name: 'reportId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'voicePersona': _is.ParameterDescription(
+              name: 'voicePersona',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .generateOrGetAudio(
+                    session,
+                    params['reportId'],
+                    params['voicePersona'],
+                  ),
+        ),
+        'transcribeSearchVoice': _is.MethodConnector(
+          name: 'transcribeSearchVoice',
+          params: {
+            'audioBase64': _is.ParameterDescription(
+              name: 'audioBase64',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'mimeType': _is.ParameterDescription(
+              name: 'mimeType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'languageHint': _is.ParameterDescription(
+              name: 'languageHint',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _ilyqdzjc.PlaceEndpoint)
+                  .transcribeSearchVoice(
+                    session,
+                    params['audioBase64'],
+                    params['mimeType'],
+                    params['languageHint'],
+                  ),
+        ),
+      },
+    );
+    connectors['greeting'] = _is.EndpointConnector(
+      name: 'greeting',
+      endpoint: endpoints['greeting']!,
+      methodConnectors: {
+        'hello': _is.MethodConnector(
+          name: 'hello',
+          params: {
+            'name': _is.ParameterDescription(
+              name: 'name',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
+                    session,
+                    params['name'],
+                  ),
+        ),
+      },
+    );
+  }
+}

@@ -1,0 +1,22 @@
+class: PlaceReport
+table: place_report
+fields:
+  placeQuery: String
+  normalizedName: String
+  stateOrRegion: String
+  language: String
+  photosJson: String
+  quickFactsJson: String
+  storyChaptersJson: String
+  readingTimeMinutes: int
+  timelineJson: String
+  hiddenGemsJson: String
+  nearbyPlacesJson: String
+  audioBase64: String?
+  audioMimeType: String?
+  audioVoiceName: String?
+  createdAt: DateTime, default=now
+indexes:
+  place_language_unique:
+    fields: placeQuery, language
+    unique: true

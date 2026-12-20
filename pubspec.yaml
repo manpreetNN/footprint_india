@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - footprint_india_client
+  - footprint_india_server
+  - footprint_india_flutter
+

@@ -1,0 +1,31 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+place:
+  - searchPlaces:
+  - exploreLocation:
+  - exploreCoordinates:
+  - getUserLogs:
+  - getReportById:
+  - toggleBookmark:
+  - updateTravelNote:
+  - deleteUserLog:
+  - clearUserLogs:
+  - getExploredStates:
+  - askHistorian:
+  - generateOrGetAudio:
+  - transcribeSearchVoice:
+greeting:
+  - hello:
